@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/constants/app_text_style.dart';
 import 'package:islami/core/extensions/context_extension.dart';
-import 'package:islami/features/quran/data/constants/quran_constants.dart';
+import 'package:islami/features/quran/data/models/sura_model.dart';
 
 class SouraDetailsScreen extends StatelessWidget {
   const SouraDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    int index = ModalRoute.of(context)!.settings.arguments as int;
+    SuraModel sura = ModalRoute.of(context)!.settings.arguments as SuraModel;
     return Scaffold(
-      appBar: AppBar(title: Text(QuranConstants.englishQuranSurahs[index])),
+      appBar: AppBar(title: Text(sura.englishName)),
       body: SafeArea(
         child: Stack(
           children: [
@@ -49,7 +49,7 @@ class SouraDetailsScreen extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      QuranConstants.arabicAuranSuras[index],
+                      sura.name,
                       style: AppTextStyle.bold24Primary,
                     ),
                   ],

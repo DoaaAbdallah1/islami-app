@@ -6,11 +6,13 @@ import '../../../../core/constants/app_text_style.dart';
 import '../../../../core/extensions/context_extension.dart';
 
 class CustomTextField extends StatelessWidget {
-  const new({super.key});
+ final  Function(String)? onChanged;
+  const CustomTextField({super.key, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      onChanged: onChanged,
       decoration: InputDecoration(
         hintText: 'Sura Name',
         hintStyle: AppTextStyle.bold16white,
