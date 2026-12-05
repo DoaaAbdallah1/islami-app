@@ -18,6 +18,8 @@ class MostRecentlyWidgets extends StatelessWidget {
             height: context.height * 0.18,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
+               shrinkWrap: true,
+               
               itemCount: 12,
               separatorBuilder: (context, index) =>
                   SizedBox(width: context.width * 0.02),

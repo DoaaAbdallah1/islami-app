@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 
@@ -8,6 +10,7 @@ import 'package:islami/core/constants/app_strings.dart';
 import 'package:material_ui/material_ui.dart' as material;
 
 import '../../../../core/constants/app_text_style.dart';
+import '../../../../core/extensions/context_extension.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -19,8 +22,9 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final introKey = GlobalKey<IntroductionScreenState>();
 
-  void _onIntroEnd(BuildContext context) {
-    // Navigate to Home Screen
+  void _onIntroEnd() {
+    if (!mounted) return;
+
     Navigator.of(context).pushReplacementNamed(AppRoutes.home);
   }
 
@@ -28,8 +32,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Image.asset(
       image,
       fit: BoxFit.contain,
-      width: double.infinity,
-      height: 400,
+      width: context.width * 0.72,
+      height: 280,
     );
   }
 
@@ -50,107 +54,123 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Column(
-            spacing: 30,
-            children: [
-              Image.asset(AppAssets.welcomeLogo, width: 291, height: 171),
-              Flexible(
-                child: IntroductionScreen(
-                  key: introKey,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isCompact = constraints.maxWidth < 350;
 
-                  globalBackgroundColor: AppColors.blackColor,
+              final dotSize = isCompact ? 5.0 : 7.0;
+              final activeDotWidth = isCompact ? 14.0 : 18.0;
+              final logoSize = math.min(context.width * 0.6, 220.0);
+              print('logoSize: $logoSize, context.width: ${context.width}');
 
-                  allowImplicitScrolling: true,
+              final introHeight = math.max(
+                520.0,
+                constraints.maxHeight - logoSize - 30,
+              );
 
-                  pages: [
-                    // Onboarding Screen 0
-                    PageViewModel(
-                      title: AppStrings.onboardingWelcomeToIslamiApp0,
-                      body: '',
-                      image: _buildImage(AppAssets.welcomeStart),
-                      decoration: pageDecoration,
-                    ),
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 30,
+                    children: [
+                      Image.asset(
+                        AppAssets.welcomeLogo,
+                        width: logoSize,
+                        height: logoSize,
+                      ),
 
-                    // Onboarding Screen 1
-                    PageViewModel(
-                      title: AppStrings.onboardingWelcomeToIslami1,
-                      body: AppStrings.onboardingCommunityWelcome1,
-                      image: _buildImage(AppAssets.kabba),
-                      decoration: pageDecoration,
-                    ),
+                      SizedBox(
+                        height: introHeight,
+                        child: IntroductionScreen(
+                          key: introKey,
+                          globalBackgroundColor: AppColors.blackColor,
+                          allowImplicitScrolling: true,
 
-                    // Onboarding Screen 2
-                    PageViewModel(
-                      title: AppStrings.onboardingReadingTheQuran2,
-                      body: AppStrings.onboardingReadAndYourLord2,
-                      image: _buildImage(AppAssets.welcomeReading),
-                      decoration: pageDecoration,
-                    ),
+                          pages: [
+                            PageViewModel(
+                              title: AppStrings.onboardingWelcomeToIslamiApp0,
+                              body: '',
+                              image: _buildImage(AppAssets.welcomeStart),
+                              decoration: pageDecoration,
+                            ),
+                            PageViewModel(
+                              title: AppStrings.onboardingWelcomeToIslami1,
+                              body: AppStrings.onboardingCommunityWelcome1,
+                              image: _buildImage(AppAssets.kabba),
+                              decoration: pageDecoration,
+                            ),
+                            PageViewModel(
+                              title: AppStrings.onboardingReadingTheQuran2,
+                              body: AppStrings.onboardingReadAndYourLord2,
+                              image: _buildImage(AppAssets.welcomeReading),
+                              decoration: pageDecoration,
+                            ),
+                            PageViewModel(
+                              title: AppStrings.onboardingBearish3,
+                              body: AppStrings.onboardingPraiseTheName3,
+                              image: _buildImage(AppAssets.bearish),
+                              decoration: pageDecoration,
+                            ),
+                            PageViewModel(
+                              title: AppStrings.onboardingHolyQuranRadio4,
+                              body: AppStrings.onboardingRadioDescription4,
+                              image: _buildImage(AppAssets.radio),
+                              decoration: pageDecoration,
+                            ),
+                          ],
 
-                    // Onboarding Screen 3
-                    PageViewModel(
-                      title: AppStrings.onboardingBearish3,
-                      body: AppStrings.onboardingPraiseTheName3,
-                      image: _buildImage(AppAssets.bearish),
-                      decoration: pageDecoration,
-                    ),
+                          onDone: _onIntroEnd,
 
-                    // Onboarding Screen 4
-                    PageViewModel(
-                      title: AppStrings.onboardingHolyQuranRadio4,
-                      body: AppStrings.onboardingRadioDescription4,
-                      image: _buildImage(AppAssets.radio),
-                      decoration: pageDecoration,
-                    ),
-                  ],
+                          showBackButton: true,
+                          showSkipButton: false,
 
-                  onDone: () => _onIntroEnd(context),
+                          backStyle: material.TextButton.styleFrom(
+                            alignment: .centerStart,
+                          ),
+                          nextStyle: material.TextButton.styleFrom(
+                            alignment: .centerEnd,
+                          ),
+                          doneStyle: material.TextButton.styleFrom(
+                            alignment: .centerEnd,
+                          ),
 
-                  showBackButton: true,
-                  showSkipButton: false,
-                  backStyle: material.TextButton.styleFrom(
-                    alignment: .centerStart,
-                  ),
-                  nextStyle: material.TextButton.styleFrom(
-                    alignment: .centerEnd,
-                  ),
-                  doneStyle: material.TextButton.styleFrom(
-                    alignment: .centerEnd,
-                  ),
-                  back: Text(
-                    AppStrings.onboardingBack,
-                    style: AppTextStyle.bold16Primary,
-                    textAlign: .start,
-                  ),
+                          back: Text(
+                            AppStrings.onboardingBack,
+                            style: AppTextStyle.bold16Primary,
+                          ),
+                          next: Text(
+                            AppStrings.onboardingNext,
+                            style: AppTextStyle.bold16Primary,
+                          ),
+                          done: Text(
+                            AppStrings.onboardingFinish,
+                            style: AppTextStyle.bold16Primary,
+                          ),
 
-                  next: Text(
-                    AppStrings.onboardingNext,
-                    style: AppTextStyle.bold16Primary,
-                    textAlign: .end,
-                  ),
+                          curve: Curves.fastLinearToSlowEaseIn,
+                          controlsMargin: const EdgeInsets.all(0),
 
-                  done: Text(
-                    AppStrings.onboardingFinish,
-                    style: AppTextStyle.bold16Primary,
-                    textAlign: .end,
-                  ),
-
-                  curve: Curves.fastLinearToSlowEaseIn,
-
-                  controlsMargin: const EdgeInsets.all(0),
-
-                  dotsDecorator: DotsDecorator(
-                    size: const Size(7, 7),
-                    color: AppColors.grayColor,
-                    activeSize: const Size(18, 7),
-                    activeColor: AppColors.goldColor,
-                    activeShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(27),
-                    ),
+                          dotsDecorator: DotsDecorator(
+                            size: Size(dotSize, dotSize),
+                            color: AppColors.grayColor,
+                            activeSize: Size(activeDotWidth, dotSize),
+                            activeColor: AppColors.goldColor,
+                            spacing: EdgeInsets.symmetric(
+                              horizontal: isCompact ? 2 : 4,
+                            ),
+                            activeShape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(27),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ),

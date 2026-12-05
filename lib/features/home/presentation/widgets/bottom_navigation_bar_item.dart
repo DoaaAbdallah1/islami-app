@@ -16,9 +16,9 @@ class BottomNavigationBarItemCustom {
     return BottomNavigationBarItem(
       icon: Container(
         margin: EdgeInsets.only(bottom: 3),
-        padding: const EdgeInsets.symmetric(
-          vertical: 8,
-          horizontal: 20,
+        padding:  EdgeInsets.symmetric(
+          vertical: 5,
+          horizontal:isSelected ? 14 : 0,
         ),
         decoration: BoxDecoration(
           color: isSelected
