@@ -57,6 +57,7 @@ flutter:
     - assets/images/
     - assets/Suras/
     - assets/
+    - assets/Fonts/Amiri_Quran/
     - assets/Fonts/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -77,6 +78,9 @@ flutter:
       fonts:
         - asset: assets/Fonts/KamaliRegular-pg81r.ttf
         - asset: assets/Fonts/KamaliRegular-xR725.otf
+    - family: Amiri
+      fonts:
+        - asset: assets/Fonts/Amiri_Quran/AmiriQuran-Regular.ttf
 
 flutter_native_splash:
   android: true
