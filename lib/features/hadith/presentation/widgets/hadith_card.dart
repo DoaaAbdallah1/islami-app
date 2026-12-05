@@ -77,7 +77,7 @@ class HadithCard extends StatelessWidget {
                     child: Text(
                       hadith.title,
                       textAlign: TextAlign.center,
-                      style: AppTextStyle.bold24black.copyWith(fontFamily: 'Amiri'),
+                      style: AppTextStyle.bold24black,
                     ),
                   ),
                 ],
@@ -96,7 +96,7 @@ class HadithCard extends StatelessWidget {
                     hadith.content,
                     textDirection: TextDirection.rtl,
                     textAlign: TextAlign.justify,
-                    style: AppTextStyle.bold16Black.copyWith(fontFamily: 'Amiri'),
+                    style: AppTextStyle.bold16Black,
                   ),
                 ),
               ),

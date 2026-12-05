@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:islami/features/hadith/data/models/hadith_model.dart';
 
+import '../../../../core/constants/app_routes.dart';
 import '../../data/datasources/hadith_data_source.dart';
 import '../widgets/hadith_card.dart';
 
@@ -48,7 +49,16 @@ class _HadithScreenState extends State<HadithScreen> {
               itemBuilder: (context, index, realIndex) {
                 final hadith = hadiths[index];
 
-                return HadithCard(hadith: hadith);
+                return InkWell(
+                  onTap: () {
+                    Navigator.pushNamed(
+                      context,
+                      AppRoutes.hadithDetails,
+                      arguments: hadith,
+                    );
+                  },
+                  child: HadithCard(hadith: hadith),
+                );
               },
               options: CarouselOptions(
                 height: constraints.maxHeight,
