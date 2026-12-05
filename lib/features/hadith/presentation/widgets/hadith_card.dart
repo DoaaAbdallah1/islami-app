@@ -42,6 +42,19 @@ class HadithCard extends StatelessWidget {
             ),
           ),
 
+          Positioned(
+          top:  context.width * 0.18,
+          bottom: context.width * 0.18,
+            left: context.width * 0.075,
+            right: context.width * 0.075,
+            child: Image.asset(
+              AppAssets.welcomeReading,
+              width: double.infinity,
+              color: AppColors.blackColor.withValues(alpha: 0.25),
+            //  fit: BoxFit.cover,
+            ),
+          ),
+
           Column(
             children: [
               // Header
