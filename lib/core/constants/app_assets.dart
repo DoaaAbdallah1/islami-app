@@ -18,6 +18,9 @@ abstract class AppAssets {
   static const String imgMostRecent = "assets/images/img_most_recent.png";
   static const String vectorQuern = "assets/images/Vector_quren.png";
 
+  static const String sebhaBody = "assets/images/SebhaBody 1.png";
+  static const String sebhaHead = "assets/images/sebha_header.png";
+
   static const String bgHome = "assets/images/home_bg.png";
   static const String bgTime = "assets/images/time_bg.png";
   static const String bgSebha = "assets/images/sebha_bg.png";
