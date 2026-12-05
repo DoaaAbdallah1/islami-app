@@ -9,6 +9,12 @@ abstract class AppTextStyle {
     fontFamily: 'Janna',
     color: AppColors.goldColor,
   );
+  static const TextStyle bold30White = TextStyle(
+    fontSize: 30,
+    fontWeight: FontWeight.bold,
+    fontFamily: 'Janna',
+    color: AppColors.whiteColor,
+  );
   static const TextStyle bold24black = TextStyle(
     fontSize: 24,
     fontWeight: FontWeight.bold,
