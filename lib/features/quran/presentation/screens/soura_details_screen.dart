@@ -101,7 +101,7 @@ class _SouraDetailsScreenState extends State<SouraDetailsScreen> {
                         ],
                       ),
                     ),
-                    Text(sura.name, style: AppTextStyle.bold24Primary),
+                    Text(sura.name, style: AppTextStyle.bold24Primary.copyWith(fontFamily: 'Amiri')),
                   ],
                 ),
                 Expanded(
@@ -114,6 +114,7 @@ class _SouraDetailsScreenState extends State<SouraDetailsScreen> {
               ],
             ),
           ],
+          
         ),
       ),
     );
