@@ -7,7 +7,7 @@ abstract class AppColors {
   static const Color offWhiteColor = Color(0xFFFFF5E3);
   static const Color whiteColor = Color(0xFFFFFFFF);
   static const Color browneColor = Color(0xFF946107);
-
+  static const Color blackWithOpacity20 = Color(0x33202020);
   static const Color blackWithOpacity60 = Color(0x99202020);
   static const Color blackWithOpacity70 = Color(0xB2202020);
 }
