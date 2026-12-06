@@ -20,6 +20,9 @@ abstract class AppAssets {
 
   static const String bgPlayRadioItem = "assets/images/bg_play_radio_item.png";
 
+  static const String azkarSabah = "assets/images/bell-icon 1.png";
+  static const String azkarMasan = "assets/images/comment-bubble-icon 1.png";
+
   static const String sebhaBody = "assets/images/SebhaBody 1.png";
   static const String sebhaHead = "assets/images/sebha_header.png";
 
