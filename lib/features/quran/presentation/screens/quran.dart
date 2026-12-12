@@ -25,7 +25,7 @@ class _QuranScreenState extends State<QuranScreen> {
           spacing: context.height * 0.02,
           children: [
             CustomTextField(onChanged: onChanged),
-            MostRecentlyWidgets(),
+            const MostRecentlyWidgets(),
             SuraListWidget(suras: filteredSuras),
           ],
         ),
